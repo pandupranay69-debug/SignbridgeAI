@@ -1,0 +1,13 @@
+streamlit
+tensorflow
+mediapipe
+opencv-python
+numpy
+gTTS
+%%writefile requirements.txt
+
+streamlit
+tensorflow
+numpy
+opencv-python-headless
+mediapipe==0.10.21

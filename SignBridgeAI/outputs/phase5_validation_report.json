@@ -1,0 +1,127 @@
+{
+    "project": "SignBridge AI",
+    "phase": "Phase 5 - Testing and Validation",
+    "checks": {
+        "Trained model file": {
+            "status": "PASS",
+            "details": "C:\\Users\\prava\\OneDrive\\Desktop\\SignBridgeAI\\models\\signbridge_phase3_best.keras"
+        },
+        "Class labels file": {
+            "status": "PASS",
+            "details": "C:\\Users\\prava\\OneDrive\\Desktop\\SignBridgeAI\\models\\phase3_label_classes.npy"
+        },
+        "Normalization file": {
+            "status": "PASS",
+            "details": "C:\\Users\\prava\\OneDrive\\Desktop\\SignBridgeAI\\models\\phase3_normalization.npz"
+        },
+        "MediaPipe hand model": {
+            "status": "PASS",
+            "details": "C:\\Users\\prava\\OneDrive\\Desktop\\SignBridgeAI\\hand_landmarker.task"
+        },
+        "Model input shape": {
+            "status": "PASS",
+            "details": "(None, 30, 126)"
+        },
+        "Model output classes": {
+            "status": "PASS",
+            "details": "9 classes"
+        },
+        "Normalization dimensions": {
+            "status": "PASS",
+            "details": "Mean: (126,), Std: (126,)"
+        },
+        "Normalization finite values": {
+            "status": "PASS",
+            "details": "Mean and standard deviation checked"
+        },
+        "Positive standard deviation": {
+            "status": "PASS",
+            "details": "All standard deviations are positive"
+        },
+        "Feature extractor initialization": {
+            "status": "PASS",
+            "details": "MediaPipe Tasks initialized"
+        },
+        "Video file exists": {
+            "status": "PASS",
+            "details": "C:\\Users\\prava\\Downloads\\MVI_9394.MOV"
+        },
+        "Feature dimensions": {
+            "status": "PASS",
+            "details": "Extracted shape: (30, 126)"
+        },
+        "Feature data type": {
+            "status": "PASS",
+            "details": "float32"
+        },
+        "Feature finite values": {
+            "status": "PASS",
+            "details": "No NaN or infinite values"
+        },
+        "Prediction output": {
+            "status": "PASS",
+            "details": "big large"
+        },
+        "Confidence range": {
+            "status": "PASS",
+            "details": "92.75%"
+        },
+        "Probability dimensions": {
+            "status": "PASS",
+            "details": "(9,)"
+        },
+        "Probability values": {
+            "status": "PASS",
+            "details": "All class probabilities are valid"
+        },
+        "Probability sum": {
+            "status": "PASS",
+            "details": "Sum: 1.000000"
+        }
+    },
+    "video_result": {
+        "video": "MVI_9394.MOV",
+        "predicted_sign": "big large",
+        "confidence": 0.9275173544883728,
+        "top_predictions": [
+            {
+                "sign": "big large",
+                "probability": 0.9275173544883728
+            },
+            {
+                "sign": "small little",
+                "probability": 0.0358741357922554
+            },
+            {
+                "sign": "happy",
+                "probability": 0.02975274808704853
+            },
+            {
+                "sign": "loud",
+                "probability": 0.0033965096808969975
+            },
+            {
+                "sign": "hot",
+                "probability": 0.0027705132961273193
+            },
+            {
+                "sign": "long",
+                "probability": 0.00034314070944674313
+            },
+            {
+                "sign": "short",
+                "probability": 0.0002695659641176462
+            },
+            {
+                "sign": "dry",
+                "probability": 7.037710747681558e-05
+            },
+            {
+                "sign": "good",
+                "probability": 5.725441496906569e-06
+            }
+        ]
+    },
+    "overall_status": "PASSED",
+    "failed_checks": []
+}

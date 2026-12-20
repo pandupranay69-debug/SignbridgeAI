@@ -1,0 +1,10 @@
+{
+    "best_model": "LSTM",
+    "selection_metric": "macro_f1",
+    "test_metrics": {
+        "Accuracy": 0.37037037037037035,
+        "Precision": 0.46031746031746024,
+        "Recall": 0.4444444444444444,
+        "F1 Score": 0.4037037037037037
+    }
+}

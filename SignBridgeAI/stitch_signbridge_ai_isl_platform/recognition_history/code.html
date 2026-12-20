@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recognition History — SignBridge AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#A9D6C5',
+        'on-success': '#171C22',
+        'success-container': '#233834',
+        'on-success-container': '#A9D6C5',
+        'warning': '#E8D4AC',
+        'on-warning': '#171C22',
+        'warning-container': '#3A3324',
+        'on-warning-container': '#E8D4AC',
+        'light-primary': '#145B57',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E5F7F3',
+        'light-on-primary-container': '#145B57',
+        'light-secondary': '#40E0D0',
+        'light-on-secondary': '#253534',
+        'light-secondary-container': '#E5F7F3',
+        'light-on-secondary-container': '#145B57',
+        'light-tertiary': '#3A5452',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E9F0ED',
+        'light-on-tertiary-container': '#253534',
+        'light-error': '#B83232',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FCE8E8',
+        'light-on-error-container': '#7A1E1E',
+        'light-background': '#F5F8F6',
+        'light-on-background': '#253534',
+        'light-surface': '#F5F8F6',
+        'light-surface-dim': '#E3EAE6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F8F6',
+        'light-surface-container': '#E5F7F3',
+        'light-surface-container-high': '#D3EFE9',
+        'light-surface-container-highest': '#C0E7DF',
+        'light-on-surface': '#253534',
+        'light-surface-variant': '#DCE5E1',
+        'light-on-surface-variant': '#4F605E',
+        'light-outline': '#6E807E',
+        'light-outline-variant': '#DCE5E1',
+        'light-inverse-surface': '#145B57',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#40E0D0',
+        'dark-primary': '#A9D6C5',
+        'dark-on-primary': '#171C22',
+        'dark-primary-container': '#29343B',
+        'dark-on-primary-container': '#A9D6C5',
+        'dark-secondary': '#C9B9E8',
+        'dark-on-secondary': '#171C22',
+        'dark-secondary-container': '#2F2B3D',
+        'dark-on-secondary-container': '#C9B9E8',
+        'dark-tertiary': '#E8BFC6',
+        'dark-on-tertiary': '#171C22',
+        'dark-tertiary-container': '#3B2D32',
+        'dark-on-tertiary-container': '#E8BFC6',
+        'dark-error': '#E8BFC6',
+        'dark-on-error': '#171C22',
+        'dark-error-container': '#3F2329',
+        'dark-on-error-container': '#F7D2D7',
+        'dark-background': '#171C22',
+        'dark-on-background': '#F3F2EE',
+        'dark-surface': '#171C22',
+        'dark-surface-dim': '#12161B',
+        'dark-surface-bright': '#29343B',
+        'dark-surface-container-lowest': '#1D252C',
+        'dark-surface-container-low': '#222B32',
+        'dark-surface-container': '#29343B',
+        'dark-surface-container-high': '#313D45',
+        'dark-surface-container-highest': '#39464F',
+        'dark-on-surface': '#F3F2EE',
+        'dark-surface-variant': '#354149',
+        'dark-on-surface-variant': '#A8B2B4',
+        'dark-outline': '#6B7A84',
+        'dark-outline-variant': '#354149',
+        'dark-inverse-surface': '#29343B',
+        'dark-inverse-on-surface': '#F3F2EE',
+        'dark-inverse-primary': '#A9D6C5',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['21px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'progress-fill': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sidebar Backdrop (Mobile) -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/60 z-30 lg:hidden hidden"></div>
+
+  <!-- Minimal Editorial Sidebar -->
+  <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-dark-surface-container-lowest border-r border-dark-outline-variant flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl p-gutter-md">
+      <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+        <span class="w-2.5 h-2.5 bg-dark-primary inline-block shrink-0" aria-hidden="true"></span>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-dark-on-surface tracking-tight" data-design-text-token="headline-sm">SignBridge AI</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">ISL &amp; SPEECH</span>
+        </div>
+      </a>
+
+      <nav aria-label="App navigation" class="flex flex-col gap-1">
+        <a href="../main-dashboard/MainDashboard.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">dashboard</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Dashboard</span>
+        </a>
+        <a href="../sign-recognition-workspace/SignRecognitionWorkspace.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">videocam</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Sign Recognition</span>
+        </a>
+        <a href="RecognitionHistory.html" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-r bg-dark-surface-container border-l-2 border-dark-primary text-dark-primary">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">history</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Recognition History</span>
+        </a>
+        <a href="../about-project/AboutProject.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">info</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">About Project</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-dark-outline-variant">
+      <a href="../login-page/LoginPage.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-dark-on-surface-variant hover:bg-dark-error-container hover:text-dark-on-error-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[19px]" aria-hidden="true">logout</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Minimal Topbar -->
+    <header class="sticky top-0 z-20 h-16 bg-dark-surface border-b border-dark-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" onclick="toggleSidebar(true)" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline-variant text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <span class="font-mono text-mono-sm text-dark-on-surface-variant uppercase tracking-widest" data-design-text-token="mono-sm">History Log</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-primary font-mono text-mono-sm" data-design-text-token="mono-sm">7 RECORDS</span>
+        <div class="flex items-center gap-gutter-sm">
+          <img src="images/image_1.png" alt="Aarav Sharma" class="w-8 h-8 rounded-full object-cover border border-dark-outline-variant">
+          <span class="hidden sm:inline font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Aarav Sharma</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Editorial Page Body -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-dark-primary uppercase tracking-widest" data-design-text-token="mono-sm">Archive</span>
+          <h1 class="font-display text-display-md-mobile sm:text-display-md text-dark-on-surface tracking-tight" data-design-text-token="display-md">Recognition History</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+            Review past ISL video and live camera predictions, confidence scores, and results.
+          </p>
+        </div>
+
+        <button type="button" onclick="toggleEmptyDemo()" id="empty-toggle-btn" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md self-start sm:self-auto" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+          <span>Preview Empty State</span>
+        </button>
+      </div>
+
+      <!-- Search and Filter Controls -->
+      <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-md flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md">
+        <div class="relative flex-1">
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input id="history-search" type="text" oninput="filterHistory()" placeholder="Search by video name or sign (e.g. HAPPY, GOOD)..." aria-label="Search recognition history" class="w-full pl-10 pr-4 py-2 rounded border border-dark-outline-variant bg-dark-surface text-dark-on-surface placeholder:text-dark-on-surface-variant/60 font-body text-body-md focus:border-dark-primary focus:ring-dark-primary focus:bg-dark-surface-container">
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <label for="sign-filter" class="font-label text-label-md text-dark-on-surface-variant shrink-0" data-design-text-token="label-md">Filter Sign:</label>
+          <select id="sign-filter" onchange="filterHistory()" class="rounded border border-dark-outline-variant bg-dark-surface text-dark-on-surface font-body text-body-md py-2 px-3 focus:border-dark-primary focus:ring-dark-primary">
+            <option value="ALL">All Signs (9)</option>
+            <option value="DRY">Dry</option>
+            <option value="GOOD">Good</option>
+            <option value="HAPPY">Happy</option>
+            <option value="HOT">Hot</option>
+            <option value="BIG">Big</option>
+            <option value="LONG">Long</option>
+            <option value="LOUD">Loud</option>
+            <option value="SHORT">Short</option>
+            <option value="SMALL">Small</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Refined Editorial History Table -->
+      <div id="history-table-wrapper" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto bg-dark-surface-container-low border border-dark-outline-variant rounded">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-dark-surface-container border-b border-dark-outline-variant">
+            <tr>
+              <th scope="col" class="px-gutter-lg py-3 text-dark-on-surface-variant"><span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">Video Source</span></th>
+              <th scope="col" class="px-gutter-lg py-3 text-dark-on-surface-variant"><span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">Recognized Sign</span></th>
+              <th scope="col" class="px-gutter-lg py-3 text-dark-on-surface-variant"><span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">Confidence</span></th>
+              <th scope="col" class="px-gutter-lg py-3 text-dark-on-surface-variant"><span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">Date</span></th>
+              <th scope="col" class="px-gutter-lg py-3 text-right text-dark-on-surface-variant"><span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">Action</span></th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody" class="divide-y divide-dark-outline-variant">
+            <tr data-sign="HAPPY" class="history-row hover:bg-dark-surface-container transition-colors duration-state-change">
+              <td class="px-gutter-lg py-4 text-dark-on-surface"><span class="font-body text-body-md" data-design-text-token="body-md">isl_happy_sample_01.mp4</span></td>
+              <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded bg-dark-surface-container border border-dark-primary/30 text-dark-primary font-label text-label-sm" data-design-text-token="label-sm">HAPPY</span></td>
+              <td class="px-gutter-lg py-4 text-dark-primary"><span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">97.8%</span></td>
+              <td class="px-gutter-lg py-4 text-dark-on-surface-variant"><span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Dec 18, 2026</span></td>
+              <td class="px-gutter-lg py-4 text-right"><button type="button" onclick="viewResult(&#39;isl_happy_sample_01.mp4&#39;,&#39;HAPPY&#39;,&#39;97.8%&#39;,&#39;Dec 18, 2026&#39;)" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">Inspect</button></td>
+            </tr>
+            <tr data-sign="GOOD" class="history-row hover:bg-dark-surface-container transition-colors duration-state-change">
+              <td class="px-gutter-lg py-4 text-dark-on-surface"><span class="font-body text-body-md" data-design-text-token="body-md">webcam_capture_good_04.avi</span></td>
+              <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded bg-dark-secondary-container text-dark-secondary font-label text-label-sm" data-design-text-token="label-sm">GOOD</span></td>
+              <td class="px-gutter-lg py-4 text-dark-primary"><span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">95.4%</span></td>
+              <td class="px-gutter-lg py-4 text-dark-on-surface-variant"><span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Dec 18, 2026</span></td>
+              <td class="px-gutter-lg py-4 text-right"><button type="button" onclick="viewResult(&#39;webcam_capture_good_04.avi&#39;,&#39;GOOD&#39;,&#39;95.4%&#39;,&#39;Dec 18, 2026&#39;)" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">Inspect</button></td>
+            </tr>
+            <tr data-sign="BIG" class="history-row hover:bg-dark-surface-container transition-colors duration-state-change">
+              <td class="px-gutter-lg py-4 text-dark-on-surface"><span class="font-body text-body-md" data-design-text-token="body-md">gesture_big_studio.mov</span></td>
+              <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">BIG</span></td>
+              <td class="px-gutter-lg py-4 text-dark-primary"><span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">94.1%</span></td>
+              <td class="px-gutter-lg py-4 text-dark-on-surface-variant"><span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Dec 17, 2026</span></td>
+              <td class="px-gutter-lg py-4 text-right"><button type="button" onclick="viewResult(&#39;gesture_big_studio.mov&#39;,&#39;BIG&#39;,&#39;94.1%&#39;,&#39;Dec 17, 2026&#39;)" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">Inspect</button></td>
+            </tr>
+            <tr data-sign="LOUD" class="history-row hover:bg-dark-surface-container transition-colors duration-state-change">
+              <td class="px-gutter-lg py-4 text-dark-on-surface"><span class="font-body text-body-md" data-design-text-token="body-md">isl_loud_demo_02.mp4</span></td>
+              <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">LOUD</span></td>
+              <td class="px-gutter-lg py-4 text-dark-primary"><span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">92.6%</span></td>
+              <td class="px-gutter-lg py-4 text-dark-on-surface-variant"><span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Dec 17, 2026</span></td>
+              <td class="px-gutter-lg py-4 text-right"><button type="button" onclick="viewResult(&#39;isl_loud_demo_02.mp4&#39;,&#39;LOUD&#39;,&#39;92.6%&#39;,&#39;Dec 17, 2026&#39;)" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">Inspect</button></td>
+            </tr>
+            <tr data-sign="SHORT" class="history-row hover:bg-dark-surface-container transition-colors duration-state-change">
+              <td class="px-gutter-lg py-4 text-dark-on-surface"><span class="font-body text-body-md" data-design-text-token="body-md">test_short_gesture.mp4</span></td>
+              <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">SHORT</span></td>
+              <td class="px-gutter-lg py-4 text-dark-primary"><span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">91.3%</span></td>
+              <td class="px-gutter-lg py-4 text-dark-on-surface-variant"><span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Dec 16, 2026</span></td>
+              <td class="px-gutter-lg py-4 text-right"><button type="button" onclick="viewResult(&#39;test_short_gesture.mp4&#39;,&#39;SHORT&#39;,&#39;91.3%&#39;,&#39;Dec 16, 2026&#39;)" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">Inspect</button></td>
+            </tr>
+            <tr data-sign="HOT" class="history-row hover:bg-dark-surface-container transition-colors duration-state-change">
+              <td class="px-gutter-lg py-4 text-dark-on-surface"><span class="font-body text-body-md" data-design-text-token="body-md">isl_hot_clip_07.avi</span></td>
+              <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded bg-dark-tertiary-container text-dark-tertiary font-label text-label-sm" data-design-text-token="label-sm">HOT</span></td>
+              <td class="px-gutter-lg py-4 text-dark-primary"><span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">89.5%</span></td>
+              <td class="px-gutter-lg py-4 text-dark-on-surface-variant"><span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Dec 15, 2026</span></td>
+              <td class="px-gutter-lg py-4 text-right"><button type="button" onclick="viewResult(&#39;isl_hot_clip_07.avi&#39;,&#39;HOT&#39;,&#39;89.5%&#39;,&#39;Dec 15, 2026&#39;)" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">Inspect</button></td>
+            </tr>
+            <tr data-sign="DRY" class="history-row hover:bg-dark-surface-container transition-colors duration-state-change">
+              <td class="px-gutter-lg py-4 text-dark-on-surface"><span class="font-body text-body-md" data-design-text-token="body-md">dry_sign_eval_09.mp4</span></td>
+              <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">DRY</span></td>
+              <td class="px-gutter-lg py-4 text-dark-primary"><span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">93.2%</span></td>
+              <td class="px-gutter-lg py-4 text-dark-on-surface-variant"><span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Dec 14, 2026</span></td>
+              <td class="px-gutter-lg py-4 text-right"><button type="button" onclick="viewResult(&#39;dry_sign_eval_09.mp4&#39;,&#39;DRY&#39;,&#39;93.2%&#39;,&#39;Dec 14, 2026&#39;)" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">Inspect</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State Panel -->
+      <div id="history-empty-state" class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md" hidden>
+        <div class="w-12 h-12 rounded bg-dark-surface-container border border-dark-outline-variant flex items-center justify-center text-dark-primary">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">history_toggle_off</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs max-w-md">
+          <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">No recognition history yet</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+            Try clearing your search filter or run a new Indian Sign Language recognition in the workspace.
+          </p>
+        </div>
+        <a href="../sign-recognition-workspace/SignRecognitionWorkspace.html" class="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+          <span>Start Recognizing</span>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <!-- Previous Result Detail Modal -->
+  <div id="result-modal" class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-gutter-md" hidden>
+    <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded p-gutter-lg max-w-md w-full flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-dark-outline-variant">
+        <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Recognition Record</h2>
+        <button type="button" onclick="closeResultModal()" aria-label="Close record" class="w-8 h-8 rounded flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface flex items-center justify-between">
+        <div class="flex flex-col">
+          <span class="font-mono text-mono-sm text-dark-secondary uppercase tracking-wider" data-design-text-token="mono-sm">RECOGNIZED SIGN</span>
+          <span id="modal-sign" class="font-display text-headline-lg text-dark-primary" data-design-text-token="headline-lg">HAPPY</span>
+        </div>
+        <span id="modal-conf" class="font-mono text-headline-sm text-dark-primary tabular-nums" data-design-text-token="headline-sm">97.8%</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span id="modal-file" class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Video: isl_happy_sample_01.mp4</span>
+        <span id="modal-date" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Date: Dec 18, 2026</span>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+        <button type="button" onclick="closeResultModal()" class="px-4 py-2 rounded border border-dark-outline-variant font-label text-label-md text-dark-on-surface hover:bg-dark-surface-container" data-design-text-token="label-md">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let forceEmpty = false;
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      else { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    }
+    function toggleEmptyDemo() {
+      forceEmpty = !forceEmpty;
+      document.getElementById('empty-toggle-btn').querySelector('span:last-child').textContent = forceEmpty ? 'Show History Table' : 'Preview Empty State';
+      filterHistory();
+    }
+    function filterHistory() {
+      const q = document.getElementById('history-search').value.toLowerCase();
+      const sign = document.getElementById('sign-filter').value;
+      const rows = document.querySelectorAll('.history-row');
+      let visible = 0;
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rowSign = row.getAttribute('data-sign');
+        const match = !forceEmpty && text.includes(q) && (sign === 'ALL' || rowSign === sign);
+        if (match) { row.removeAttribute('hidden'); visible++; }
+        else { row.setAttribute('hidden', ''); }
+      });
+      if (visible === 0) {
+        document.getElementById('history-table-wrapper').setAttribute('hidden', '');
+        document.getElementById('history-empty-state').removeAttribute('hidden');
+      } else {
+        document.getElementById('history-table-wrapper').removeAttribute('hidden');
+        document.getElementById('history-empty-state').setAttribute('hidden', '');
+      }
+    }
+    function viewResult(file, sign, conf, date) {
+      document.getElementById('modal-file').textContent = 'Video: ' + file;
+      document.getElementById('modal-sign').textContent = sign;
+      document.getElementById('modal-conf').textContent = conf;
+      document.getElementById('modal-date').textContent = 'Date: ' + date;
+      document.getElementById('result-modal').removeAttribute('hidden');
+    }
+    function closeResultModal() {
+      document.getElementById('result-modal').setAttribute('hidden', '');
+    }
+  </script>
+
+
+</body></html>
